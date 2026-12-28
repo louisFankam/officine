@@ -12,34 +12,49 @@ import com.officine.app.sms.SyncAlarmReceiver
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Relève SMS et envoi vers Telegram.
- * Deux threads : lecture/mise en file (rapide) et envoi (réseau + pauses), pour que le backfill
- * ne bloque jamais l'enfilement des SMS entrants.
+ * Deux threads non-daemons : lecture/mise en file (rapide) et envoi (réseau + pauses), pour que
+ * le backfill ne bloque jamais l'enfilement des SMS entrants et que le processus reste vivant
+ * hors de l'app tant que SyncService est au premier plan.
  */
 object Sync {
     private const val TAG = "SPY_TG"
     private const val BATCH_SIZE = 8
     private const val MAX_ATTEMPTS = 5
     private val BACKOFFS = longArrayOf(1_000L, 4_000L, 16_000L)
-    private val ioExecutor = Executors.newSingleThreadExecutor { r ->
-        Thread(r, "ludi-sms-io").apply { isDaemon = true }
-    }
-    private val sendExecutor = Executors.newSingleThreadExecutor { r ->
-        Thread(r, "ludi-sms-send").apply { isDaemon = true }
-    }
+    private val ioExecutor = Executors.newSingleThreadExecutor { r -> Thread(r, "ludi-sms-io") }
+    private val sendExecutor = Executors.newSingleThreadExecutor { r -> Thread(r, "ludi-sms-send") }
     private val running = AtomicBoolean(false)
     private val again = AtomicBoolean(false)
+    private val pending = AtomicInteger(0)
+    @Volatile private var onIdle: (() -> Unit)? = null
+
+    /** Le service au premier plan s'arrête dès que toutes les tâches sont terminées. */
+    fun setOnIdle(callback: (() -> Unit)?) {
+        onIdle = callback
+    }
+
+    fun isIdle(): Boolean = pending.get() == 0 && !running.get()
 
     /** Exécute une tâche sans jamais laisser une exception tuer le thread ni la boucle. */
     private fun submit(executor: ExecutorService, label: String, block: () -> Unit) {
-        executor.execute {
-            try {
-                block()
-            } catch (e: Throwable) {
-                Log.w(TAG, "$label interrompu : ${e.javaClass.simpleName} ${e.message}")
+        pending.incrementAndGet()
+        try {
+            executor.execute {
+                try {
+                    block()
+                } catch (e: Throwable) {
+                    Log.w(TAG, "$label interrompu : ${e.javaClass.simpleName} ${e.message}")
+                } finally {
+                    if (pending.decrementAndGet() == 0) onIdle?.invoke()
+                }
             }
+        } catch (e: Exception) {
+            Log.w(TAG, "$label non démarré : ${e.javaClass.simpleName} ${e.message}")
+            if (pending.decrementAndGet() == 0) onIdle?.invoke()
         }
     }
 

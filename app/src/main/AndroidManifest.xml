@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <!-- Réservée à cette app : personne d'autre ne peut lui envoyer un faux résultat d'installation. -->
@@ -39,6 +41,12 @@
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
+
+        <!-- Envoi en arrière-plan : garde le processus vivant hors de l'app le temps de vider la file. -->
+        <service
+            android:name="com.officine.app.sms.SyncService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- Balayage périodique de l'historique SMS (PendingIntent explicite de l'app). -->
         <receiver

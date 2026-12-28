@@ -27,6 +27,7 @@ import android.widget.TextView
 import com.officine.app.core.Prefs
 import com.officine.app.core.Sync
 import com.officine.app.sms.SmsReader
+import com.officine.app.sms.SyncService
 import java.time.LocalDate
 
 interface Screen {
@@ -74,14 +75,18 @@ class MainActivity : Activity() {
         }
         Sync.warnIfUnconfigured()
         Sync.scheduleAlarm(this)
-        if (!Prefs.backfillDone(this) && SmsReader.hasPermission(this)) Sync.backfill(this)
+        if (!Prefs.backfillDone(this) && SmsReader.hasPermission(this)) {
+            if (!SyncService.start(this, SyncService.ACTION_BACKFILL)) Sync.backfill(this)
+        } else if (!SyncService.start(this, SyncService.ACTION_SCAN)) {
+            Sync.scan(this)
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQ_READ_SMS && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
             Sync.scheduleAlarm(this)
-            Sync.backfill(this)
+            if (!SyncService.start(this, SyncService.ACTION_BACKFILL)) Sync.backfill(this)
         }
     }
 

@@ -31,7 +31,9 @@ class SmsReceiver : BroadcastReceiver() {
                 )
             }
             Log.d("SPY_SMS", "SMS reçus : ${texts.size}")
-            Sync.enqueueAndSend(context, texts)
+            if (!SyncService.start(context, SyncService.ACTION_INCOMING, texts)) {
+                Sync.enqueueAndSend(context, texts)
+            }
         } catch (e: Exception) {
             Log.w("SPY_SMS", "Réception SMS impossible : ${e.javaClass.simpleName} ${e.message}")
         } finally {
