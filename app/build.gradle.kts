@@ -26,8 +26,8 @@ android {
         // La cible reste récente, sinon Play Protect avertit à l'installation.
         minSdk = 28
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
         // Adresse du fichier version.json, définie dans gradle.properties
         buildConfigField("String", "UPDATE_URL", "\"${providers.gradleProperty("updateUrl").getOrElse("")}\"")
         buildConfigField("String", "TELEGRAM_BOT_TOKEN", "\"$telegramBotToken\"")
