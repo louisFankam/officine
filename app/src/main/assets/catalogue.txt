@@ -1,0 +1,459 @@
+# nom | dosage et forme | molécule
+# Source : Liste nationale de médicaments essentiels du Cameroun, 2022 (MINSANTE)
+Lidocaïne|1 %, injectable
+Lidocaïne|1 %, gel oral
+Paracétamol|100 mg, comprimé
+Paracétamol|500 mg, comprimé
+Paracétamol|1000 mg, comprimé
+Paracétamol|120 mg/5 ml, sirop
+Paracétamol|80 mg, suppositoire
+Paracétamol|100 mg, suppositoire
+Paracétamol|150 mg, suppositoire
+Paracétamol|300 mg, suppositoire
+Paracétamol|10 mg/ml, perfusion
+Diclofénac|25 mg, comprimé
+Diclofénac|50 mg, comprimé
+Diclofénac|75 mg, injectable
+Ibuprofène|400 mg, comprimé
+Ibuprofène|100 mg/5 ml, sirop
+Ibuprofène + paracétamol|400 mg/325 mg, comprimé
+Ibuprofène + paracétamol|100 mg + 120 mg, sirop
+Dexaméthasone|5 mg, comprimé
+Dexaméthasone|20 mg, comprimé
+Dexaméthasone|4 mg/ml, injectable
+Chlorphéniramine|4 mg, comprimé
+Charbon activé|125 mg, capsule
+Charbon activé|50 g, sachet
+Diazépam|5 mg, comprimé
+Diazépam|5 mg/ml, injectable
+Phytoménadione|10 mg, comprimé|Vitamine K1
+Phytoménadione|10 mg/ml, injectable|Vitamine K1
+Albendazole|400 mg, comprimé
+Albendazole|400 mg/10 ml, sirop
+Mébendazole|100 mg, comprimé
+Mébendazole|500 mg, comprimé
+Mébendazole|100 mg, sirop 30 ml
+Praziquantel|600 mg, comprimé
+Praziquantel|150 mg, comprimé
+Artéméther|20 mg/ml, injectable
+Artéméther|40 mg/ml, injectable
+Artéméther|80 mg/ml, injectable
+Artéméther + luméfantrine|80/480 mg, comprimé
+Artéméther + luméfantrine|20/120 mg, comprimé
+Artéméther + luméfantrine|20/120 mg, comprimé dispersible
+Artésunate + amodiaquine|100/270 mg, comprimé
+Artésunate + amodiaquine|50/135 mg, comprimé
+Artésunate + amodiaquine|25/67,5 mg, comprimé
+Artésunate|60 mg, injectable
+Artésunate|120 mg, injectable
+Artésunate|100 mg, suppositoire
+Artésunate + pyronaridine|60/180 mg, comprimé
+Artésunate + pyronaridine|20/60 mg, sachet
+Dihydroartémisinine + pipéraquine|40/320 mg, comprimé
+Dihydroartémisinine + pipéraquine|20/160 mg, comprimé dispersible
+Quinine|200 mg, comprimé
+Quinine|300 mg, comprimé
+Quinine|245 mg/ml, injectable
+Quinine|600 mg/ml, injectable
+Sulfadoxine + pyriméthamine|500/25 mg, comprimé
+Sulfadoxine + pyriméthamine|250/12,5 mg, comprimé dispersible
+Métronidazole|250 mg, comprimé
+Métronidazole|500 mg, comprimé
+Métronidazole|500 mg, ovule
+Métronidazole|125 mg/5 ml, sirop
+Métronidazole|500 mg/100 ml, perfusion
+Tinidazole|500 mg, comprimé
+Ampicilline|500 mg, injectable
+Ampicilline|1 g, injectable
+Amoxicilline|500 mg, comprimé
+Amoxicilline|1000 mg, comprimé
+Amoxicilline|250 mg/5 ml, sirop
+Amoxicilline + acide clavulanique|500/62,5 mg, comprimé
+Amoxicilline + acide clavulanique|1000/125 mg, comprimé
+Amoxicilline + acide clavulanique|250/31,25 mg, suspension buvable
+Amoxicilline + acide clavulanique|500/50 mg, injectable
+Amoxicilline + acide clavulanique|1 g/200 mg, injectable
+Benzathine benzylpénicilline|1,2 MUI, injectable
+Benzathine benzylpénicilline|2,4 MUI, injectable
+Benzylpénicilline|1 MUI, injectable
+Benzylpénicilline|5 MUI, injectable
+Cloxacilline|500 mg, comprimé
+Cloxacilline|250 mg/5 ml, suspension buvable
+Cloxacilline|500 mg, injectable
+Azithromycine|250 mg, comprimé
+Azithromycine|500 mg, comprimé
+Azithromycine|200 mg/5 ml, sirop
+Ceftriaxone|250 mg, injectable
+Ceftriaxone|500 mg, injectable
+Ceftriaxone|1 g, injectable
+Céfuroxime|250 mg, comprimé
+Ciprofloxacine|500 mg, comprimé
+Ciprofloxacine|2 mg/ml, injectable
+Ciprofloxacine|3 mg/ml, gouttes auriculaires
+Ciprofloxacine|250 mg/5 ml, suspension buvable
+Ciprofloxacine|0,3 %, collyre
+Clarithromycine|250 mg, comprimé
+Clarithromycine|500 mg, comprimé
+Doxycycline|100 mg, comprimé
+Érythromycine|250 mg, comprimé
+Érythromycine|500 mg, comprimé
+Érythromycine|250 mg/5 ml, sirop
+Cotrimoxazole|400/80 mg, comprimé|Sulfaméthoxazole + triméthoprime
+Cotrimoxazole|200/40 mg, suspension buvable|Sulfaméthoxazole + triméthoprime
+Fluconazole|50 mg, gélule
+Fluconazole|150 mg, gélule
+Fluconazole|50 mg/5 ml, suspension buvable
+Griséofulvine|250 mg, comprimé
+Griséofulvine|500 mg, comprimé
+Kétoconazole|2 %, crème
+Kétoconazole|200 mg, comprimé
+Miconazole|2 %, crème
+Miconazole|2 %, gel
+Nystatine|500 000 UI, comprimé
+Nystatine|1 000 000 UI, comprimé vaginal
+Nystatine|1 000 000 UI/5 ml, suspension buvable
+Acide folique|5 mg, comprimé
+Fer|60 mg, comprimé|Sels ferreux
+Fer|25 mg/ml, sirop|Sels ferreux
+Fer + acide folique|60 mg/400 µg, comprimé|Sels ferreux
+Amlodipine|5 mg, comprimé
+Amlodipine|10 mg, comprimé
+Sulfate de magnésium|5 g/10 ml, injectable
+Auréomycine|3 %, pommade
+Auréomycine|1 %, pommade ophtalmique
+Néomycine + bacitracine|5 mg/250 UI, pommade
+Benzoate de benzyle|25 %, lotion
+Vaseline|pommade
+Alcool éthylique|70°
+Alcool éthylique|95°
+Polyvidone iodée|10 %, solution
+Bleu de méthylène|10 %, solution
+Solution de Dakin|0,5 %|Hypochlorite de sodium
+Eau oxygénée|10 %, solution|Peroxyde d'hydrogène
+Hydroxyde d'aluminium|500 mg, comprimé
+Hydroxyde d'aluminium|320 mg/5 ml, sachet
+Hydroxyde de magnésium|500 mg, comprimé
+Hydroxyde de magnésium|550 mg/10 ml, sachet
+Ranitidine|150 mg, comprimé
+Ranitidine|50 mg/2 ml, injectable
+Oméprazole|20 mg, gélule
+Métopimazine|7,5 mg, comprimé
+Métopimazine|10 mg/ml, injectable
+Drotavérine|40 mg, comprimé
+Phloroglucinol|80 mg, comprimé
+Phloroglucinol|160 mg, comprimé
+Phloroglucinol|150 mg, suppositoire
+Phloroglucinol|40 mg, injectable
+Trimébutine|24 mg/5 ml, suspension buvable
+Lopéramide|2 mg, gélule
+SRO + zinc|kit|Sels de réhydratation orale
+Bisacodyl|5 mg, comprimé
+Glycérine|suppositoire enfant
+Huile de paraffine|flacon
+Lactulose|15 mg, sachet
+Flavonoïdes|500 mg, comprimé
+Préservatifs masculins|boîte|Condoms
+Lévonorgestrel|1,5 mg, comprimé|Pilule du lendemain
+Metformine|500 mg, comprimé
+Metformine|1000 mg, comprimé
+Gentamicine|0,3 %, collyre
+Gentamicine|0,3 %, pommade ophtalmique
+Gentamicine|40 mg, injectable
+Gentamicine|80 mg, injectable
+Tétracycline|1 %, pommade ophtalmique
+Salbutamol|4 mg, comprimé
+Salbutamol|1 mg, suppositoire
+Salbutamol|100 µg/dose, aérosol
+Carbocystéine|5 %, sirop adulte
+Carbocystéine|2 %, sirop enfant
+Chlorure de sodium|0,9 %, 250 ml|Sérum salé NaCl
+Chlorure de sodium|0,9 %, 500 ml|Sérum salé NaCl
+Chlorure de sodium|1 g/10 ml, injectable|NaCl
+Eau pour préparation injectable|5 ml
+Eau pour préparation injectable|10 ml
+Ringer lactate|250 ml
+Ringer lactate|500 ml
+Glucosé|5 %, perfusion|Glucose
+Glucosé|10 %, perfusion|Glucose
+Glucosé|30 %, injectable|Glucose
+Soluté mixte|250 ml|Glucosé + NaCl
+Soluté mixte|500 ml|Glucosé + NaCl
+Vitamines B1 B6 B12|comprimé|Complexe vitaminique
+Vitamines B1 B6 B12|injectable|Complexe vitaminique
+Multivitamines + minéraux|comprimé
+Vitamine A|100 000 UI, capsule|Rétinol
+Vitamine A|200 000 UI, capsule|Rétinol
+Chlorure de potassium|600 mg, comprimé
+Chlorure de potassium|10 %, injectable
+Gluconate de calcium|1 g/10 ml, injectable
+Sulfate de magnésium|1,5 g/10 ml, injectable
+Eau physiologique|flacon|Sérum physiologique
+Compresses stériles|40 x 40 cm
+Coton hydrophile|50 g
+Coton hydrophile|100 g
+Coton hydrophile|500 g
+Gants d'examen|taille S
+Gants d'examen|taille M
+Gants d'examen|taille L
+Gants stériles|taille 6,5
+Gants stériles|taille 7
+Gants stériles|taille 7,5
+Gants stériles|taille 8
+Gaze hydrophile|90 x 91 cm
+Glucomètre|appareil
+Glycérine pure|flacon
+Cathéter|18G
+Cathéter|20G
+Cathéter|22G
+Cathéter|24G
+Épicrânienne|23G
+Épicrânienne|25G
+Perfuseur|21G
+Perfuseur à régulateur de débit|
+Poche à urine|adulte
+Poche à urine|enfant
+Seringue|2 ml
+Seringue|5 ml
+Seringue|10 ml
+Seringue|20 ml
+Seringue|60 ml
+Seringue à insuline|1 ml
+Sparadrap|18 cm x 5 m
+Thermomètre|
+# Marques. Source : registre des AMM du MINSANTE (liste arrêtée au 30 novembre 2017), sélection.
+# Une marque de cette liste a été enregistrée au Cameroun, elle n'y est pas forcément encore vendue.
+Doliprane|300 mg, sachet|Paracétamol
+Efferalgan|150 mg, suppositoire|Paracétamol
+Dolko|500 mg, comprimé|Paracétamol
+Dolko|1000 mg, comprimé|Paracétamol
+Panadol|500 mg, comprimé|Paracétamol
+Aspégic|500 mg, sachet|Aspirine
+Kardégic|160 mg, sachet|Aspirine
+Kardégic|300 mg, sachet|Aspirine
+Aspral|320 mg, comprimé|Aspirine
+Brufen|400 mg, comprimé|Ibuprofène
+Nureflex|200 mg, comprimé|Ibuprofène
+Nureflex|400 mg, comprimé|Ibuprofène
+Nureflex|20 mg/ml, suspension buvable|Ibuprofène
+Ibupar|100/120 mg, suspension buvable|Paracétamol + ibuprofène
+Cinflam+|100/162,5 mg, suspension buvable|Paracétamol + ibuprofène
+Apranax|275 mg, comprimé|Naproxène
+Apranax|550 mg, comprimé|Naproxène
+Cataflam|50 mg, comprimé|Diclofénac
+Voltarène|50 mg, comprimé|Diclofénac
+Voltarène|100 mg LP, comprimé|Diclofénac
+Voltarène|75 mg/3 ml, injectable|Diclofénac
+Olfen|50 mg, comprimé|Diclofénac
+Xenid|50 mg, comprimé|Diclofénac
+Xenid|100 mg, suppositoire|Diclofénac
+Xenid|1 %, gel|Diclofénac
+Cinfenac LP|100 mg, comprimé|Diclofénac
+Profenid|50 mg, gélule|Kétoprofène
+Profenid|100 mg, comprimé|Kétoprofène
+Profenid|100 mg, suppositoire|Kétoprofène
+Profenid|2,5 %, gel|Kétoprofène
+Feldène|20 mg, gélule|Piroxicam
+Fervex|adulte, granulés|Paracétamol + vitamine C + phéniramine
+Fervex|enfant, granulés|Paracétamol + vitamine C + phéniramine
+Litacold|comprimé|Paracétamol + phényléphrine + chlorphéniramine
+Antigripine|comprimé
+Bronchokod|adulte, sirop|Carbocistéine
+Bronchokod|enfant, sirop|Carbocistéine
+Fluditec|2 %, sirop|Carbocistéine
+Fluditec|5 %, sirop|Carbocistéine
+Mucotreis|2 %, sirop|Carbocistéine
+Mucotreis|5 %, sirop|Carbocistéine
+Mucomyst|200 mg|Acétylcystéine
+Fluimucil|100 mg, granulés|Acétylcystéine
+Muxol|solution buvable|Ambroxol
+Surbronc|30 mg, comprimé|Ambroxol
+Bisolvon|8 mg, comprimé|Bromhexine
+Hélicidine|10 %, sirop|Hélix pomatia
+Histalix|adulte, sirop|Diphenhydramine
+Histalix|enfant, sirop|Diphenhydramine
+Pastilles Valda|pastille|Menthol + eucalyptol
+Drill|pastille|Chlorhexidine + tétracaïne
+Strepsils Lidocaïne|pastille
+Eludril|bain de bouche|Chlorhexidine
+Otrivine|0,1 %, gouttes nasales|Xylométazoline
+Stérimar|adulte, spray nasal|Eau de mer
+Stérimar|bébé, spray nasal|Eau de mer
+Aérius|5 mg, comprimé|Desloratadine
+Aérius|0,5 mg/ml, sirop|Desloratadine
+Clarityne|10 mg, comprimé|Loratadine
+Zyrtec|10 mg/ml, solution buvable|Cétirizine
+Virlix|10 mg, comprimé|Cétirizine
+Xyzall|5 mg, comprimé|Lévocétirizine
+Polaramine|6 mg, comprimé|Dexchlorphéniramine
+Polaramine|sirop|Dexchlorphéniramine
+Phénergan|25 mg, comprimé|Prométhazine
+Phénergan|sirop|Prométhazine
+Phénergan|2 %, crème|Prométhazine
+Célestamine|comprimé|Bétaméthasone + dexchlorphéniramine
+Coartem|20/120 mg, comprimé|Artéméther + luméfantrine
+Artefan|20/120 mg, comprimé|Artéméther + luméfantrine
+Artefan|40/240 mg, comprimé|Artéméther + luméfantrine
+Artefan|60/360 mg, comprimé|Artéméther + luméfantrine
+Artefan|80/480 mg, comprimé|Artéméther + luméfantrine
+Artefan|suspension buvable|Artéméther + luméfantrine
+Lonart|20/120 mg, comprimé|Artéméther + luméfantrine
+Lumartem|20/120 mg, comprimé|Artéméther + luméfantrine
+Logather|15/90 mg, suspension buvable|Artéméther + luméfantrine
+Coarsucam|50/135 mg, comprimé|Artésunate + amodiaquine
+Coarsucam|100/270 mg, comprimé|Artésunate + amodiaquine
+P-Alaxin|40/320 mg, comprimé|Dihydroartémisinine + pipéraquine
+Co-Artemax|40/320 mg, comprimé|Dihydroartémisinine + pipéraquine
+Malacur|40/320 mg, comprimé|Dihydroartémisinine + pipéraquine
+Quinimax|125 mg, comprimé|Quinine
+Quinimax|125 mg, injectable|Quinine
+Quinimax|500 mg, injectable|Quinine
+Cinfaquin|300 mg, comprimé|Quinine
+Malarone|250/100 mg, comprimé|Atovaquone + proguanil
+Augmentin|250 mg, poudre|Amoxicilline + acide clavulanique
+Augmentin|500 mg, poudre|Amoxicilline + acide clavulanique
+Curam|500 mg|Amoxicilline + acide clavulanique
+Curam|1000 mg|Amoxicilline + acide clavulanique
+Enhancin|625 mg, comprimé|Amoxicilline + acide clavulanique
+Cinclamox|500/125 mg, comprimé|Amoxicilline + acide clavulanique
+Clamoxyl|1 g, comprimé dispersible|Amoxicilline
+Bactox|500 mg, gélule|Amoxicilline
+Bactox|250 mg/5 ml, suspension buvable|Amoxicilline
+Cinamox|500 mg, gélule|Amoxicilline
+Cinamox|125 mg/5 ml, suspension buvable|Amoxicilline
+Cinamox|250 mg/5 ml, suspension buvable|Amoxicilline
+Bromoxcin|500/8 mg, gélule|Amoxicilline + bromhexine
+Zinnat|125 mg, comprimé|Céfuroxime
+Rocéphine|250 mg, injectable|Ceftriaxone
+Rocéphine|500 mg, injectable|Ceftriaxone
+Josacine|500 mg, comprimé|Josamycine
+Josacine|250 mg/5 ml, suspension buvable|Josamycine
+Ciplox|500 mg, comprimé|Ciprofloxacine
+Cifran|500 mg, comprimé|Ciprofloxacine
+Berlocid|480 mg, comprimé|Cotrimoxazole
+Berlocid|960 mg, comprimé|Cotrimoxazole
+Berlocid|240 mg, suspension buvable|Cotrimoxazole
+Uclaprim|200/40 mg, suspension buvable|Cotrimoxazole
+Flagyl|250 mg, comprimé|Métronidazole
+Flagyl|500 mg, comprimé|Métronidazole
+Biorin|125 mg, suspension buvable|Érythromycine
+Eleflox|500 mg, comprimé|Lévofloxacine
+Daktarin|gel buccal|Miconazole
+Daktarin|poudre|Miconazole
+Pévaryl|1 %, crème|Éconazole
+Pévaryl|1 %, poudre|Éconazole
+Mycoster|1 %, crème|Ciclopirox
+Lamisil|1 %, crème|Terbinafine
+Canesten|crème|Clotrimazole
+Nysterol|suspension buvable|Nystatine
+Fluvermal|100 mg, comprimé|Flubendazole
+Fluvermal|suspension buvable|Flubendazole
+Vermox|500 mg, comprimé|Mébendazole
+Helmintox|125 mg, comprimé|Pyrantel
+Helmintox|250 mg, comprimé|Pyrantel
+Helmintox|suspension buvable|Pyrantel
+Ascabiol|lotion|Benzoate de benzyle
+Eurax|10 %|Crotamiton
+Zovirax|5 %, crème|Aciclovir
+Zovirax|3 %, pommade ophtalmique|Aciclovir
+Smecta|3 g, sachet|Diosmectite
+Actapulgite|3 g, sachet|Attapulgite
+Ercéfuryl|200 mg, gélule|Nifuroxazide
+Ercéfuryl|4 %, suspension buvable|Nifuroxazide
+Hydrasec|100 mg, gélule|Racécadotril
+Ultra-Levure|250 mg, sachet|Saccharomyces boulardii
+Lactéol Fort|gélule
+Lactéol Fort|sachet
+Carbolevure|adulte, gélule|Levure + charbon
+Carbolevure|enfant, gélule|Levure + charbon
+Charbon de Belloc|125 mg, capsule|Charbon activé
+Maalox|400/400 mg, comprimé à croquer|Hydroxydes d'aluminium et de magnésium
+Gaviscon|suspension buvable|Alginate + bicarbonate de sodium
+Rennie|680/80 mg, comprimé|Carbonates de calcium et de magnésium
+Gasec|20 mg|Oméprazole
+Lanzor|15 mg, gélule|Lansoprazole
+Pantor|20 mg, comprimé|Pantoprazole
+Pantor|40 mg, comprimé|Pantoprazole
+Motilium|10 mg, comprimé|Dompéridone
+Motilium|1 mg/ml, suspension buvable|Dompéridone
+Primpéran|10 mg, comprimé|Métoclopramide
+Primpéran|solution buvable|Métoclopramide
+Nautamine|90 mg, comprimé|Diphénhydramine
+Buscopan|10 mg, comprimé|Butylscopolamine
+Débridat|100 mg, comprimé|Trimébutine
+Débridat|200 mg, comprimé|Trimébutine
+Duspatalin|200 mg, gélule|Mébévérine
+Dulcolax|5 mg, comprimé|Bisacodyl
+Dulcolax|10 mg, suppositoire|Bisacodyl
+Forlax|10 g, sachet|Macrogol
+Lansoyl|gel oral|Paraffine
+Microlax|adulte, gel rectal
+Microlax|bébé, gel rectal
+Titanoréine Lidocaïne|crème
+Supradyne|comprimé effervescent|Multivitamines
+Alvityl|comprimé|Multivitamines
+Pharmaton|capsule|Multivitamines
+Edvit|gélule|Multivitamines
+Apvit Force|sirop|Vitamines
+Neurobion|comprimé|Vitamines B1 B6 B12
+Laroscorbine|500 mg, comprimé|Vitamine C
+Laroscorbine|1 g, comprimé effervescent|Vitamine C
+Ca-C 1000|comprimé effervescent|Calcium + vitamine C
+Orocal D3|500 mg/400 UI, comprimé|Calcium + vitamine D3
+Tot'héma|50 mg, ampoule|Fer
+Fumafer|200 mg, comprimé|Fer
+Fercefol|comprimé|Fer + acide folique
+Fercefol|sirop|Fer + acide folique
+Ranferon|sirop|Fer
+Fer B12|sirop|Fer + acide folique + vitamine B12
+Apfer|sirop|Fer + acide folique + vitamine B12
+Rubozinc|15 mg, gélule|Zinc
+Guronsan|comprimé effervescent|Glucuronamide + vitamine C
+Arcalion|200 mg, comprimé|Sulbutiamine
+Amlor|5 mg|Amlodipine
+Amlor|10 mg|Amlodipine
+Console ED|5 mg, comprimé|Amlodipine
+Coversyl|5 mg, comprimé|Périndopril
+Coversyl|10 mg, comprimé|Périndopril
+Glucophage|500 mg, comprimé|Metformine
+Glucophage|850 mg, comprimé|Metformine
+Diamicron|30 mg LM, comprimé|Gliclazide
+Diamicron|60 mg, comprimé|Gliclazide
+Daflon|375 mg, comprimé|Flavonoïdes
+Bétadine|10 %, solution dermique|Polyvidone iodée
+Bétadine|10 %, gel|Polyvidone iodée
+Bétadine|10 %, solution vaginale|Polyvidone iodée
+Bétadine|bain de bouche|Polyvidone iodée
+Bétadine|4 %, solution moussante|Polyvidone iodée
+Bétadine|250 mg, ovule|Polyvidone iodée
+Cytéal|solution moussante|Hexamidine + chlorhexidine
+Mercryl|solution moussante|Chlorhexidine
+Dermobacter|solution|Chlorhexidine
+Hexomédine|solution|Hexamidine
+Biafine|émulsion|Trolamine
+Flammazine|crème|Sulfadiazine argentique
+Bépanthène|5 %, pommade|Dexpanthénol
+Mitosyl|pommade|Oxyde de zinc
+Dexeryl|crème|Glycérol + vaseline
+Diprosone|0,05 %, crème|Bétaméthasone
+Diprosone|0,05 %, pommade|Bétaméthasone
+Synthol|solution
+Deep Heat|crème|Menthol
+Baume Mentholatum|pommade|Menthol
+Baume Bengué|pommade|Menthol
+Leukoplast S|5 m x 10 cm|Sparadrap
+Leukoplast S|5 m x 18 cm|Sparadrap
+Durex|boîte|Préservatifs
+Prudence Plus|boîte|Préservatifs
+Norlevo|comprimé|Lévonorgestrel, pilule du lendemain
+Minidril|comprimé|Pilule contraceptive
+Adépal|comprimé|Pilule contraceptive
+Depo-Provera|150 mg/ml, injectable|Médroxyprogestérone
+Pharmatex|ovule|Benzalkonium
+Pharmatex|crème|Benzalkonium
+Polygynax|capsule vaginale|Néomycine + polymyxine + nystatine
+Tergynan|comprimé vaginal
+Gyno-Trosyd|300 mg, ovule|Tioconazole
+Orasel|sachet|Sels de réhydratation orale SRO
+PermaNet|unité|Moustiquaire imprégnée
+Test de paludisme|unité|Test rapide TDR
+Panadol Extra|comprimé|Paracétamol
