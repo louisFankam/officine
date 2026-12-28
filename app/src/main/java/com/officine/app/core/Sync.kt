@@ -9,20 +9,48 @@ import android.util.Log
 import com.officine.app.Db
 import com.officine.app.sms.SmsReader
 import com.officine.app.sms.SyncAlarmReceiver
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Relève SMS et envoi vers Telegram, sur un unique thread d'arrière-plan. */
+/**
+ * Relève SMS et envoi vers Telegram.
+ * Deux threads : lecture/mise en file (rapide) et envoi (réseau + pauses), pour que le backfill
+ * ne bloque jamais l'enfilement des SMS entrants.
+ */
 object Sync {
     private const val TAG = "SPY_TG"
     private const val BATCH_SIZE = 8
     private const val MAX_ATTEMPTS = 5
     private val BACKOFFS = longArrayOf(1_000L, 4_000L, 16_000L)
-    private val executor = Executors.newSingleThreadExecutor { r ->
-        Thread(r, "ludi-sms-sync").apply { isDaemon = true }
+    private val ioExecutor = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "ludi-sms-io").apply { isDaemon = true }
+    }
+    private val sendExecutor = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "ludi-sms-send").apply { isDaemon = true }
     }
     private val running = AtomicBoolean(false)
     private val again = AtomicBoolean(false)
+
+    /** Exécute une tâche sans jamais laisser une exception tuer le thread ni la boucle. */
+    private fun submit(executor: ExecutorService, label: String, block: () -> Unit) {
+        executor.execute {
+            try {
+                block()
+            } catch (e: Throwable) {
+                Log.w(TAG, "$label interrompu : ${e.javaClass.simpleName} ${e.message}")
+            }
+        }
+    }
+
+    /** Connexion SQLite ouverte le temps d'une opération, jamais pendant un sleep. */
+    private fun <T> withDb(ctx: Context, block: (Db) -> T): T = Db(ctx).use(block)
+
+    /** Déclenche l'envoi sur son propre thread, sans attendre le backfill. */
+    private fun drainAsync(ctx: Context) {
+        val app = ctx.applicationContext
+        submit(sendExecutor, "Envoi") { drain(app) }
+    }
 
     /** Avertissement discret au démarrage si le bot n'est pas réglé : la relève devient un no-op. */
     fun warnIfUnconfigured() {
@@ -31,45 +59,38 @@ object Sync {
         }
     }
 
-    /** Backfill initial : lit tout l'historique sur le thread d'arrière-plan, puis marque la fin. */
+    /** Backfill initial : lit tout l'historique sur le thread d'E/S, puis marque la fin. */
     fun backfill(ctx: Context) {
         val app = ctx.applicationContext
-        executor.execute {
-            try {
-                if (SmsReader.readAll(app) >= 0) Prefs.setBackfillDone(app)
-                drain(app)
-            } catch (e: Exception) {
-                Log.w(TAG, "Backfill impossible : ${e.javaClass.simpleName} ${e.message}")
-            }
+        submit(ioExecutor, "Backfill") {
+            if (SmsReader.readAll(app) >= 0) Prefs.setBackfillDone(app)
+            drainAsync(app)
         }
     }
 
     /** Balayage incrémental (readSince) suivi de l'envoi de la file de reprise. */
     fun scan(ctx: Context) {
         val app = ctx.applicationContext
-        executor.execute {
-            try {
-                SmsReader.readSince(app)
-            } catch (e: Exception) {
-                Log.w(TAG, "Balayage SMS impossible : ${e.javaClass.simpleName} ${e.message}")
-            }
-            drain(app)
+        submit(ioExecutor, "Balayage") {
+            SmsReader.readSince(app)
+            drainAsync(app)
         }
     }
 
-    /** Enfile les SMS entrants, puis déclenche l'envoi. */
+    /** Enfile les SMS entrants sans attendre l'envoi, puis déclenche le vidage de la file. */
     fun enqueueAndSend(ctx: Context, texts: List<String>) {
         val app = ctx.applicationContext
-        executor.execute {
-            if (texts.isNotEmpty()) Db(app).use { it.enqueueAll(texts) }
-            drain(app)
+        submit(ioExecutor, "Enfilement") {
+            if (texts.isNotEmpty()) withDb(app) { it.enqueueAll(texts) }
+            drainAsync(app)
         }
     }
 
     /**
-     * Boucle d'envoi depuis la table outbox (file de reprise persistante).
+     * Boucle d'envoi depuis la table outbox (file de reprise persistante), du plus ancien au plus récent.
      * 429 : pause retry_after (plafonnée à 60 s) sans compter de tentative ; autres erreurs :
-     * backoff 1s / 4s / 16s, abandon après 5 tentatives. Pause de 400 ms entre deux lots pleins.
+     * backoff 1s / 4s / 16s, abandon du seul message après 5 tentatives.
+     * Pause de 400 ms entre deux lots pleins. Le drapeau est toujours remis à zéro dans finally.
      */
     fun drain(ctx: Context) {
         val app = ctx.applicationContext
@@ -81,48 +102,30 @@ object Sync {
             do {
                 again.set(false)
                 if (!TelegramSender.configured()) return
-                Db(app).use { db ->
-                    db.purge(7)
-                    var batch = db.nextBatch(BATCH_SIZE)
-                    var rateLimitStreak = 0
-                    while (batch.isNotEmpty()) {
-                        var retrySameBatch = false
-                        var abandon = false
-                        for (item in batch) {
-                            when (val result = TelegramSender.sendDetailed(item.text)) {
-                                SendResult.Sent -> {
-                                    rateLimitStreak = 0
-                                    db.delete(item.id)
-                                }
-                                is SendResult.RateLimited -> {
-                                    rateLimitStreak++
-                                    Log.w(TAG, "429 Telegram : lot conservé, tentatives inchangées")
-                                    if (!sleep(result.retryAfterSec * 1000L)) return
-                                    retrySameBatch = rateLimitStreak < 3
-                                    abandon = true
-                                    break
-                                }
-                                SendResult.Failed -> {
-                                    rateLimitStreak = 0
-                                    val attempts = item.attempts + 1
-                                    db.setAttempts(item.id, attempts)
-                                    if (attempts >= MAX_ATTEMPTS) {
-                                        Log.w(TAG, "Message ${item.id} abandonné après $attempts tentatives")
-                                        abandon = true
-                                        break
-                                    }
+                withDb(app) { it.purge(7) }
+                var batch = withDb(app) { it.nextBatch(BATCH_SIZE) }
+                while (batch.isNotEmpty()) {
+                    for (item in batch) {
+                        when (val result = TelegramSender.sendDetailed(item.text)) {
+                            SendResult.Sent -> withDb(app) { it.delete(item.id) }
+                            is SendResult.RateLimited -> {
+                                Log.w(TAG, "429 Telegram : pause ${result.retryAfterSec}s, tentatives inchangées pour ${item.id}")
+                                if (!sleep(result.retryAfterSec * 1000L)) return
+                            }
+                            SendResult.Failed -> {
+                                val attempts = item.attempts + 1
+                                if (attempts >= MAX_ATTEMPTS) {
+                                    Log.w(TAG, "Message ${item.id} abandonné après $attempts tentatives")
+                                    withDb(app) { it.delete(item.id) }
+                                } else {
+                                    withDb(app) { it.setAttempts(item.id, attempts) }
                                     if (!sleep(BACKOFFS[minOf(attempts - 1, BACKOFFS.lastIndex)])) return
                                 }
                             }
                         }
-                        if (retrySameBatch) {
-                            batch = db.nextBatch(BATCH_SIZE)
-                            continue
-                        }
-                        if (abandon || batch.size < BATCH_SIZE) break
-                        if (!sleep(400L)) return
-                        batch = db.nextBatch(BATCH_SIZE)
                     }
+                    batch = withDb(app) { it.nextBatch(BATCH_SIZE) }
+                    if (batch.size == BATCH_SIZE && !sleep(400L)) return
                 }
             } while (again.get() && TelegramSender.configured())
         } catch (e: Exception) {

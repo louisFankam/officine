@@ -1,6 +1,5 @@
 package com.officine.app
 
-import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Typeface
@@ -9,31 +8,13 @@ import android.provider.Settings
 import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.ScrollView
-import com.officine.app.sms.SmsReader
 import java.net.UnknownHostException
 import java.time.LocalDate
-
-const val REQ_READ_SMS = 31
 
 fun MainActivity.settingsPage() {
     val page = Page(this, "Paramètres")
     val box = column { setPadding(dp(16), dp(8), dp(16), dp(32)) }
 
-    // Sur API 28 les permissions du manifest sont accordées à l'installation :
-    // cette carte n'apparaît que si READ_SMS a été retirée ensuite.
-    if (!SmsReader.hasPermission(this)) {
-        box.addView(column {
-            background = shape(C.card, 14, C.line)
-            setPadding(dp(16), dp(16), dp(16), dp(16))
-            addView(text("Accès aux SMS", 18f, bold = true))
-            addView(text("La permission de lire les SMS n'est pas accordée. Les SMS ne sont pas relayés vers Telegram sans elle.", 15f, C.text2)
-                .apply { setLineSpacing(0f, 1.15f) }, lp().margins(t = dp(4), b = dp(12)))
-            addView(button("Autoriser l'accès aux SMS", Look.PRIMARY) {
-                page.dismiss()
-                requestPermissions(arrayOf(Manifest.permission.READ_SMS), REQ_READ_SMS)
-            })
-        }, lp().margins(b = dp(16)))
-    }
     fun section(title: String, body: String) {
         if (box.childCount > 0) box.addView(hairline(), lp(MATCH_PARENT, dp(1)).margins(t = dp(28), b = dp(24)))
         box.addView(text(title, 18f, bold = true))

@@ -48,7 +48,15 @@ object SmsReader {
             Log.w(TAG, "Lecture SMS impossible : ${e.javaClass.simpleName} ${e.message}")
             return -1
         }
-        if (texts.isNotEmpty()) Db(ctx).use { it.enqueueAll(texts) }
+        // Le high-water mark n'avance qu'une fois la mise en file réussie : sinon ces SMS seraient perdus.
+        val enqueued = try {
+            if (texts.isNotEmpty()) Db(ctx).use { it.enqueueAll(texts) }
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "Mise en file SMS impossible : ${e.javaClass.simpleName} ${e.message}")
+            false
+        }
+        if (!enqueued) return -1
         if (all || maxId > since) Prefs.setLastSmsId(ctx, maxId)
         Log.d(TAG, "Lecture SMS (${if (all) "historique" else "depuis $since"}) : ${texts.size} message(s), lastSmsId=$maxId")
         return texts.size

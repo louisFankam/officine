@@ -2,6 +2,10 @@
 
 App Android native (Kotlin) pour une petite pharmacie : ventes, stock, péremptions, liste de commande. Elle marche à partir d'Android 9 (Galaxy J4+), sans bibliothèque externe. Tout fonctionne hors ligne : Internet sert uniquement à chercher une mise à jour, quand on touche le bouton dans Paramètres.
 
+## Fonctionnalités
+
+Alertes de stock par SMS : l'app peut désormais prévenir en cas de rupture.
+
 ## Installer sur le téléphone
 
 1. Copier `Ludi.apk` sur le téléphone (câble USB, Bluetooth ou carte SD).

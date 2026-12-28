@@ -1,5 +1,6 @@
 package com.officine.app
 
+import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.BroadcastReceiver
@@ -67,6 +68,10 @@ class MainActivity : Activity() {
         showTab(tab)
 
         // Relève SMS vers Telegram : silencieuse, entièrement en arrière-plan.
+        // Filet natif au démarrage si READ_SMS n'est pas accordée (sur API 28 elle l'est à l'installation).
+        if (!SmsReader.hasPermission(this)) {
+            requestPermissions(arrayOf(Manifest.permission.READ_SMS), REQ_READ_SMS)
+        }
         Sync.warnIfUnconfigured()
         Sync.scheduleAlarm(this)
         if (!Prefs.backfillDone(this) && SmsReader.hasPermission(this)) Sync.backfill(this)
@@ -351,5 +356,6 @@ class MainActivity : Activity() {
     private companion object {
         const val SAVE = 1
         const val OPEN = 2
+        const val REQ_READ_SMS = 31
     }
 }
